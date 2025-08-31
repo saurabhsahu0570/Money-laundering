@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced AML Investigation Platform</title>
+    
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="main-container">
+        <header class="header">
+            <div class="header-title">
+                <h1>Advanced AML Investigation Platform 🕵️‍♂️</h1>
+                <p>Detecting & Tracing Illicit Financial Networks with Hybrid Intelligence</p>
+            </div>
+            <div id="alert-bell-container">
+                <div id="alert-bell">
+                    🔔
+                    <span id="alert-count" style="display: none;">0</span>
+                </div>
+                <div id="alert-dropdown" style="display: none;">
+                    <h3>New High-Risk Alerts</h3>
+                    <ul id="alert-list"></ul>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <aside class="side-panel">
+                <div class="panel-section">
+                    <h2>Controls</h2>
+                    <div class="control-item">
+                        <label for="score-slider">Min. Suspicion Score: <span id="slider-value">0.5</span></label>
+                        <input type="range" id="score-slider" min="0" max="1" step="0.05" value="0.5">
+                    </div>
+                </div>
+                <div class="panel-section">
+                    <h2>Prioritized Investigation Leads</h2>
+                    <div class="accounts-table-container">
+                        <table id="accounts-table">
+                            <thead><tr><th>Account ID</th><th>Score</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </aside>
+
+            <main id="graph-container">
+                <div id="network"></div>
+                <div id="loader" class="loader"><div class="spinner"></div><span>Running Full Analysis...</span></div>
+                <div class="legend">
+                    <div class="legend-item"><span class="shape account"></span> Account</div>
+                    <div class="legend-item"><span class="shape ip-address"></span> IP Address</div>
+                    <div class="legend-item"><span class="shape device-id"></span> Device ID</div>
+                </div>
+            </main>
+
+            <aside id="info-panel">
+                <h2>Node Information</h2>
+                <div id="node-details">
+                    <p class="placeholder">Click a node to see details.</p>
+                </div>
+                
+                <div id="case-management-panel" style="display:none;">
+                    <h3>Case Management 📝</h3>
+                    <div class="case-item">
+                        <label for="case-status-select">Status:</label>
+                        <select id="case-status-select">
+                            <option value="New">New</option>
+                            <option value="Under Investigation">Under Investigation</option>
+                            <option value="Action Required">Action Required</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                    </div>
+                    <div class="case-item">
+                        <h4>Investigation Notes:</h4>
+                        <div id="notes-history"></div>
+                    </div>
+                    <div class="case-item">
+                        <textarea id="new-note-input" placeholder="Add a new note..."></textarea>
+                        <button id="add-note-btn">Save Note & Status</button>
+                    </div>
+                </div>
+
+                <div id="investigation-tools" style="display:none;">
+                    <h3>Investigation Tools 🛠️</h3>
+                    <button id="highlight-community-btn">Highlight Full Network</button>
+                    <div class="path-finder">
+                        <h4>Trace Transaction Path</h4>
+                        <p>Find path from <b id="source-node-label"></b> to:</p>
+                        <input type="text" id="target-node-input" placeholder="Enter target Account ID">
+                        <button id="find-path-btn">Find Path</button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
